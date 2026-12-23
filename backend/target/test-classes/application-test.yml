@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:course_ai_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+
+deepseek:
+  mode: http
+  api-key: sk-test-local-stub
+  base-url: http://127.0.0.1:18999
+  model: deepseek-v4-flash
+  max-retries: 0

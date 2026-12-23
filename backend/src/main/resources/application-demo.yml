@@ -1,0 +1,15 @@
+# 演示模式：H2 内存库 + mock AI 降级，无需 MySQL 和 API Key 即可启动体验完整流程
+spring:
+  datasource:
+    url: jdbc:h2:mem:course_ai_demo;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+      data-locations: classpath:data-demo.sql
+
+deepseek:
+  mode: mock
